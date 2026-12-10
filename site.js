@@ -47,7 +47,7 @@
         linksHtml +
         '<li><a href="plan.html" class="nav-cta">Plan Your Trip</a></li>' +
       "</ul>" +
-      '<button class="mobile-toggle" id="mobileToggle" aria-label="Menu">' +
+      '<button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Menu" aria-controls="navLinks" aria-expanded="false">' +
         "<span></span><span></span><span></span>" +
       "</button>" +
     "</div>";
@@ -113,7 +113,8 @@
   var toggle = document.getElementById("mobileToggle");
   var navLinks = document.getElementById("navLinks");
   toggle.addEventListener("click", function () {
-    navLinks.classList.toggle("open");
+    var expanded = navLinks.classList.toggle("open");
+    toggle.setAttribute("aria-expanded", String(expanded));
   });
 
   // Reveal-on-scroll for any element with class "fade-up".
