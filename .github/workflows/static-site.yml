@@ -1,0 +1,11 @@
+name: Static site
+on: [pull_request, push]
+permissions:
+  contents: read
+jobs:
+  static-site:
+    name: Navigation checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --check site.js && node --check shops.js && node --check events.js && node --test tests/mobile-nav.test.cjs

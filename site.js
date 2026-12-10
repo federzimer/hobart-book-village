@@ -135,6 +135,7 @@
         e.preventDefault();
         target.scrollIntoView({ behavior: "smooth", block: "start" });
         navLinks.classList.remove("open");
+        toggle.setAttribute("aria-expanded", "false");
       }
     });
   });
